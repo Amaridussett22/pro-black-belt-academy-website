@@ -523,7 +523,7 @@ export default function PaymentPage() {
                   <div className="flex items-center space-x-3">
                     <Checkbox
                       checked={autoRenew}
-                      onCheckedChange={setAutoRenew}
+                      onCheckedChange={(checked) => setAutoRenew(checked === true)}
                       id="autoRenew"
                     />
                     <Label htmlFor="autoRenew" className="text-sm cursor-pointer">

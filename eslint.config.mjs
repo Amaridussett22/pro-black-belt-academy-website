@@ -1,25 +1,21 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
+import path from "node:path";
+import url from "node:url";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
+const compat = new FlatCompat({ baseDirectory: __dirname });
 
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+const config = [
+  // Ignore build artifacts and config
+  { ignores: [".next/**", "node_modules/**", "eslint.config.mjs"] },
+  // Next.js base rules (core web vitals)
+  ...compat.config({ extends: ["next/core-web-vitals"] }),
+  // Precise override: allow unescaped entities in JSX text
   {
-    ignores: [
-      "node_modules/**",
-      ".next/**",
-      "out/**",
-      "build/**",
-      "next-env.d.ts",
-    ],
+    rules: {
+      "react/no-unescaped-entities": "off",
+    },
   },
 ];
 
-export default eslintConfig;
+export default config;

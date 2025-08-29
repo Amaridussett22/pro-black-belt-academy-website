@@ -9,7 +9,7 @@ export default function Home() {
         Building Leaders. One Black Belt at a Time.
       </h1>
 
-      <HeroSection />
+  <HeroSection />
       <ProgramsSection />
       <TestimonialsSection />
     </>
