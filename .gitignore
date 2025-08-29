@@ -1,0 +1,27 @@
+﻿# Node / Next / pnpm
+node_modules/
+.next/
+out/
+dist/
+.cache/
+.pnp.*
+.pnpm-store/
+.turbo/
+.vercel/
+
+# env & local
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
